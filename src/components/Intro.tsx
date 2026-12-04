@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { principles } from '../data/profile'
 import { useReveal } from '../lib/motion'
-import { Marker } from './Marker'
 import { SectionHead } from './SectionHead'
 
 export function Intro() {
@@ -12,9 +11,8 @@ export function Intro() {
       <SectionHead id="approach" title="Approach & philosophy" aside="Introduction" />
       <div className="grid">
         <p id="approach-h" className="intro__statement display" data-reveal>
-          I’m Hasti — a designer with a computer-science core. I turn <em>messy information</em> into
-          visual systems people understand at a glance, and I care how the work gets{' '}
-          <em>built, shared and maintained</em>.
+          I’m Hasti — a designer with a background in IT. I create <em>logos and visual identities</em>{' '}
+          that are simple to read, easy to remember and <em>built to work everywhere</em>.
         </p>
         <ol className="principles">
           {principles.map((p, i) => (
@@ -25,9 +23,6 @@ export function Intro() {
             </li>
           ))}
         </ol>
-        <p className="mono muted" style={{ gridColumn: '1 / -1', marginTop: '2rem' }}>
-          <Marker>Draft copy — rewrite in your own voice</Marker>
-        </p>
       </div>
     </section>
   )

@@ -7,7 +7,7 @@
  * Edit this file, then set the flag to false before sending the link to recruiters.
  */
 
-export const SHOW_PLACEHOLDER_MARKERS = true
+export const SHOW_PLACEHOLDER_MARKERS = false
 
 export const profile = {
   name: 'Hasti Dhameliya',
@@ -119,19 +119,19 @@ export const skills: SkillGroup[] = [
 
 export const principles = [
   {
-    k: 'Clarity is a feature',
-    v: 'Before anything is beautiful it has to be understood. I start with the message, the audience and the moment they meet it.',
+    k: 'Clarity first',
+    v: 'A logo has about a second to be understood. I start with what the brand needs to say and who needs to hear it — then remove everything that gets in the way.',
   },
   {
-    k: 'Systems over one-offs',
-    v: 'A good brand is a set of rules that keeps working after the designer leaves. I design the grid, the voice and the edge cases — not just the hero image.',
+    k: 'Meaning in every mark',
+    v: 'Every shape should carry an idea. In Adhyay — “chapter” — a path rises into an arrow under a graduation cap: a new chapter, drawn as one picture.',
   },
   {
     k: 'Built, not just drawn',
-    v: 'My background is in IT. I think about how work is produced, handed off and maintained — the difference between a mock-up and something that ships.',
+    v: 'My background is in IT. I think about how a design is used, shared and maintained — so it works on a phone screen, a printout and a banner alike.',
   },
   {
-    k: 'Rooted, then global',
-    v: 'Gujarat’s craft, colour and festivals shape how I see. I translate that specificity into work that travels.',
+    k: 'Rooted in Indian scripts',
+    v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language — like the hand-lettered wordmark of Anantaveyar.',
   },
 ]
