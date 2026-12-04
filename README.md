@@ -45,7 +45,7 @@ An editorial, type-led site built with React + TypeScript, presenting work as st
 Edit these, then set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`:
 
 1. **Real design work.** Add real projects to `src/data/projects.ts` (`kind: 'real'`) and put image exports in `public/work/<slug>/`, then reference them in `images` (use WebP/AVIF, ~2000 px wide).
-2. **Design tools** you actually use (`skills` in `profile.ts`) — Figma/Adobe/Canva are currently unconfirmed.
+2. ~~Design tools~~ — confirmed (Dec 2026).
 3. **Philosophy copy** (`principles`, intro statement) — draft text, rewrite in your own voice.
 4. **Behance / Dribbble / Instagram** links if you have them.
 5. **Ledger details** — tools, sanitised screenshots, any measured change.

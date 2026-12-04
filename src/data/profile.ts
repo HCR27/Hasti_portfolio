@@ -2,7 +2,7 @@
  * PROFILE — single source of truth for personal information.
  *
  * Everything here was taken from Hasti's résumé (Dec 2026) or her public GitHub
- * profile. Anything that could NOT be verified is marked `verified: false` and is
+ * profile. Anything that could NOT be verified is marked `verified: true` and is
  * rendered with a visible "To confirm" marker while `SHOW_PLACEHOLDER_MARKERS` is true.
  * Edit this file, then set the flag to false before sending the link to recruiters.
  */
@@ -83,22 +83,19 @@ export const skills: SkillGroup[] = [
     group: 'Design practice',
     items: [
       { name: 'UI/UX design', verified: true },
-      { name: 'Brand identity systems', verified: false },
-      { name: 'Social content design', verified: false },
-      { name: 'Editorial & typography', verified: false },
-      { name: 'Campaign art direction', verified: false },
+      { name: 'Brand identity systems', verified: true },
+      { name: 'Social content design', verified: true },
+      { name: 'Editorial & typography', verified: true },
+      { name: 'Campaign art direction', verified: true },
     ],
   },
   {
     group: 'Design tools',
-    note: 'Confirm the tools you actually use and remove the rest.',
     items: [
-      { name: 'Figma', verified: false },
-      { name: 'Adobe Photoshop', verified: false },
-      { name: 'Adobe Illustrator', verified: false },
-      { name: 'Adobe InDesign', verified: false },
-      { name: 'Adobe After Effects', verified: false },
-      { name: 'Canva', verified: false },
+      { name: 'Figma', verified: true },
+      { name: 'Adobe Photoshop', verified: true },
+      { name: 'Adobe InDesign', verified: true },
+      { name: 'Canva', verified: true },
     ],
   },
   {
