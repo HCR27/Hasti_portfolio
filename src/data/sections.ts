@@ -2,6 +2,8 @@ import { designs } from './gallery'
 
 const all = [
   { id: 'approach', label: 'Approach' },
+  { id: 'services', label: 'What I do' },
+  { id: 'process', label: 'Process' },
   { id: 'work', label: 'Designs' },
   { id: 'experience', label: 'Experience' },
   { id: 'capabilities', label: 'Capabilities' },

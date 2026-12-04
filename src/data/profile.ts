@@ -135,3 +135,59 @@ export const principles = [
     v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language.',
   },
 ]
+
+export interface Service {
+  title: string
+  body: string
+  tools: string[]
+}
+
+/** What Hasti offers — based on her confirmed skills and tools. */
+export const services: Service[] = [
+  {
+    title: 'Logo & brand identity',
+    body: 'Logos, colour palettes and simple brand guides that help a business look the same everywhere it appears.',
+    tools: ['Figma', 'Canva'],
+  },
+  {
+    title: 'Social media design',
+    body: 'Posts, stories and carousels designed as a consistent set — easy to read on a phone and quick for a team to reuse.',
+    tools: ['Photoshop', 'Canva'],
+  },
+  {
+    title: 'UI/UX design',
+    body: 'App and website screens, from user flow and wireframes to polished, clickable prototypes.',
+    tools: ['Figma'],
+  },
+  {
+    title: 'Print & editorial',
+    body: 'Posters, brochures and layouts with clear hierarchy, balanced grids and careful typography.',
+    tools: ['InDesign', 'Photoshop'],
+  },
+  {
+    title: 'WordPress websites',
+    body: 'Designing and building websites in WordPress, ready for the owner to update on their own.',
+    tools: ['WordPress'],
+  },
+]
+
+export const processSteps = [
+  {
+    title: 'Listen',
+    body: 'Understand the brand, the people it speaks to and the one thing the design must achieve.',
+  },
+  {
+    title: 'Explore',
+    body: 'Collect references, sketch freely and test a few different directions before choosing one.',
+  },
+  {
+    title: 'Design',
+    body: 'Refine the chosen direction — typography, colour, spacing and every small detail.',
+  },
+  {
+    title: 'Deliver',
+    body: 'Export clean files for every use, with simple guidelines so the design stays consistent.',
+  },
+]
+
+export const marqueeWords = ['Figma', 'Photoshop', 'InDesign', 'Canva', 'WordPress', 'Branding', 'Social media', 'UI/UX', 'Typography']
