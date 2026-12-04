@@ -9,7 +9,6 @@ const SANS = "'Inter Tight Variable', system-ui, sans-serif"
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace"
 const GUJ = "'Noto Serif Gujarati Variable', serif"
 const DEVA_BOLD = "'Baloo 2 Variable', 'Noto Sans Devanagari', sans-serif"
-const DEVA_HAND = "Kalam, 'Noto Sans Devanagari', cursive"
 
 const pt = (cx: number, cy: number, r: number, deg: number) => {
   const a = (deg * Math.PI) / 180
@@ -298,49 +297,6 @@ const Adhyay = () => {
   )
 }
 
-/** अनंतावेयर (Anantaveyar) — infinity mark. Vector redraw of Hasti’s logo. */
-const Anantaveyar = () => {
-  const BLUE = '#1f4fae'
-  const TEAL = '#1f8c86'
-  const GREEN = '#2f7d5b'
-  const L = { x: 260, y: 360 }
-  const R = { x: 540, y: 360 }
-  const r = 138
-  // Left loop runs clockwise from 58° to EL, then a smooth S (control points on each
-  // circle's tangent) into the right loop, which runs anticlockwise from SR to 238°.
-  const EL = -48
-  const SR = 132
-  const K = 105
-  const rad = (d: number) => (d * Math.PI) / 180
-  const p1 = { x: L.x + r * Math.cos(rad(EL)), y: L.y + r * Math.sin(rad(EL)) }
-  const p2 = { x: R.x + r * Math.cos(rad(SR)), y: R.y + r * Math.sin(rad(SR)) }
-  const c1 = { x: p1.x - K * Math.sin(rad(EL)), y: p1.y + K * Math.cos(rad(EL)) }
-  const c2 = { x: p2.x - K * Math.sin(rad(SR)), y: p2.y + K * Math.cos(rad(SR)) }
-  const f = (n: number) => n.toFixed(1)
-  const loop = [
-    `M ${pt(L.x, L.y, r, 58)}`,
-    `A ${r} ${r} 0 1 1 ${f(p1.x)} ${f(p1.y)}`,
-    `C ${f(c1.x)} ${f(c1.y)}, ${f(c2.x)} ${f(c2.y)}, ${f(p2.x)} ${f(p2.y)}`,
-    `A ${r} ${r} 0 1 0 ${pt(R.x, R.y, r, 238)}`,
-  ].join(' ')
-  return (
-    <>
-      <rect width="800" height="1000" fill="#ffffff" />
-      <path d={loop} stroke={BLUE} strokeWidth="26" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={arc(L.x, L.y, 72, -58, 158)} stroke={TEAL} strokeWidth="24" fill="none" strokeLinecap="round" />
-      <path d={arc(R.x, R.y, 72, 62, 338)} stroke={TEAL} strokeWidth="24" fill="none" strokeLinecap="round" />
-      <text x="400" y="700" textAnchor="middle" fontFamily={DEVA_HAND} fontSize="118" fill={GREEN}>
-        अनंतावेयर
-      </text>
-      <g transform="translate(250 860)">
-        {[BLUE, TEAL, GREEN].map((c, k) => (
-          <rect key={c} x={k * 110} width="80" height="40" rx="20" fill={c} />
-        ))}
-      </g>
-    </>
-  )
-}
-
 const art: Record<string, { draw: () => JSX.Element; w: number; h: number }> = {
   'monsoon-market': { draw: Monsoon, w: 1600, h: 1000 },
   'slow-scroll': { draw: SlowScroll, w: 1600, h: 1000 },
@@ -350,7 +306,6 @@ const art: Record<string, { draw: () => JSX.Element; w: number; h: number }> = {
   'variable-weather': { draw: Variable, w: 1600, h: 1000 },
   'chai-ghar': { draw: ChaiGhar, w: 800, h: 1000 },
   adhyay: { draw: Adhyay, w: 1600, h: 1000 },
-  anantaveyar: { draw: Anantaveyar, w: 800, h: 1000 },
   navratri: { draw: Navratri, w: 800, h: 1000 },
 }
 

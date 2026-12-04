@@ -19,7 +19,7 @@ An editorial, type-led site built with React + TypeScript.
 |---|---|
 | Hero | Pointer-reactive variable-font name and statement |
 | Approach | Introduction and four design principles |
-| §02 Designs | Gallery of 10 designs with category filters and a full-size viewer |
+| §02 Designs | Gallery of 9 designs with category filters and a full-size viewer |
 | Experience | Résumé roles, education, certification |
 | Capabilities | Skills and tools |
 | Contact | Email and profile links |

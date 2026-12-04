@@ -33,7 +33,6 @@ export interface Design {
 
 export const designs: Design[] = [
   { art: 'adhyay', title: 'Adhyay — logo', category: 'branding', alt: 'Logo for “अध्याय” (Adhyay): a circular emblem with a graduation cap, city buildings, a rising sun and a path turning into an upward arrow, beside the Devanagari wordmark in a blue-to-green gradient' },
-  { art: 'anantaveyar', title: 'Anantaveyar — logo', category: 'branding', alt: 'Logo for “अनंतावेयर” (Anantaveyar): a blue infinity loop with two teal inner arcs, above the hand-lettered Devanagari wordmark in green' },
   { art: 'monsoon-market', title: 'Monsoon Market — identity', category: 'branding', year: '2026', alt: 'Green brand board with the rounded wordmark “monsoon market”, a mango-yellow sun and four seasonal colour pills' },
   { art: 'chai-ghar', title: 'Chai Ghar — logo', category: 'branding', year: '2026', alt: 'Terracotta poster with a cream circular chai-cup logo and the wordmark “chai ghar”' },
   { art: 'slow-scroll', title: 'Slow Scroll — Instagram set', category: 'social', year: '2026', alt: 'Three phone screens showing minimal posts: “Put it down.”, an orange post with a white circle, and a grid of squares' },

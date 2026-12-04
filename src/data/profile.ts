@@ -132,6 +132,6 @@ export const principles = [
   },
   {
     k: 'Rooted in Indian scripts',
-    v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language — like the hand-lettered wordmark of Anantaveyar.',
+    v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language — like the Adhyay wordmark.',
   },
 ]
