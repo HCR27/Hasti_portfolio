@@ -3,6 +3,8 @@
 @import '@fontsource-variable/inter-tight/index.css';
 @import '@fontsource-variable/jetbrains-mono/index.css';
 @import '@fontsource-variable/noto-serif-gujarati/index.css';
+@import '@fontsource-variable/baloo-2/index.css';
+@import '@fontsource/kalam/devanagari-400.css';
 
 :root {
   --paper: #f2efe8;

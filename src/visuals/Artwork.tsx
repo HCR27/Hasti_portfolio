@@ -8,6 +8,19 @@ const SERIF = "'Fraunces Variable', Georgia, serif"
 const SANS = "'Inter Tight Variable', system-ui, sans-serif"
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace"
 const GUJ = "'Noto Serif Gujarati Variable', serif"
+const DEVA_BOLD = "'Baloo 2 Variable', 'Noto Sans Devanagari', sans-serif"
+const DEVA_HAND = "Kalam, 'Noto Sans Devanagari', cursive"
+
+const pt = (cx: number, cy: number, r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180
+  return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`
+}
+/** SVG arc from angle a to b (degrees, clockwise when b > a). */
+const arc = (cx: number, cy: number, r: number, a: number, b: number) => {
+  const cw = b > a
+  const large = Math.abs(b - a) > 180 ? 1 : 0
+  return `M ${pt(cx, cy, r, a)} A ${r} ${r} 0 ${large} ${cw ? 1 : 0} ${pt(cx, cy, r, b)}`
+}
 
 const Monsoon = () => (
   <>
@@ -181,6 +194,153 @@ const Navratri = () => (
   </>
 )
 
+/** अध्याय (Adhyay, “chapter”) — education brand. Vector redraw of Hasti’s logo. */
+const Adhyay = () => {
+  const NAVY = '#173a6b'
+  const BLUE = '#1f5a8c'
+  const ORANGE = '#f29a2e'
+  const GREEN = '#5aa04a'
+  // Emblem lives in a 400×400 box, placed at (170, 300) on the 1600×1000 board.
+  // Two rails as cubic Béziers; the band between them is the track.
+  type P = [number, number]
+  const bez = (p: P[], t: number): P => {
+    const u = 1 - t
+    return [0, 1].map(
+      (i) => u * u * u * p[0][i] + 3 * u * u * t * p[1][i] + 3 * u * t * t * p[2][i] + t * t * t * p[3][i],
+    ) as P
+  }
+  const A: P[] = [[112, 396], [148, 300], [212, 216], [312, 134]]
+  const B: P[] = [[206, 396], [222, 312], [262, 238], [326, 148]]
+  const track = {
+    left: `M ${A[0].join(' ')} C ${A[1].join(' ')}, ${A[2].join(' ')}, ${A[3].join(' ')}`,
+    right: { end: B[3].join(' '), rev: `C ${B[2].join(' ')}, ${B[1].join(' ')}, ${B[0].join(' ')}` },
+    sleepers: Array.from({ length: 13 }, (_, k) => {
+      const t = 0.04 + k * 0.072
+      const a1 = bez(A, t)
+      const b1 = bez(B, t)
+      // Inset the sleeper so the rails stay visible on both sides.
+      const ins = 0.16
+      return [
+        a1[0] + (b1[0] - a1[0]) * ins, a1[1] + (b1[1] - a1[1]) * ins,
+        b1[0] - (b1[0] - a1[0]) * ins, b1[1] - (b1[1] - a1[1]) * ins,
+        7 - t * 4,
+      ]
+    }),
+  }
+  return (
+    <>
+      <defs>
+        <linearGradient id="ad-word" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={NAVY} />
+          <stop offset=".45" stopColor={BLUE} />
+          <stop offset="1" stopColor={GREEN} />
+        </linearGradient>
+        <linearGradient id="ad-track" x1="0" x2="1" y1="1" y2="0">
+          <stop offset="0" stopColor={NAVY} />
+          <stop offset="1" stopColor={GREEN} />
+        </linearGradient>
+        <linearGradient id="ad-cap" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor={NAVY} />
+          <stop offset="1" stopColor="#2d7a7a" />
+        </linearGradient>
+        <clipPath id="ad-inner"><circle cx="200" cy="200" r="158" /></clipPath>
+      </defs>
+      <rect width="1600" height="1000" fill="#f5f7fc" />
+      <g transform="translate(170 300)">
+        {/* Ring: navy left, orange crown, green right */}
+        <path d={arc(200, 200, 172, 95, 252)} stroke={NAVY} strokeWidth="13" fill="none" strokeLinecap="round" />
+        <path d={arc(200, 200, 172, 258, 322)} stroke={ORANGE} strokeWidth="13" fill="none" strokeLinecap="round" />
+        <path d={arc(200, 200, 172, 18, 88)} stroke={GREEN} strokeWidth="10" fill="none" strokeLinecap="round" />
+        <g clipPath="url(#ad-inner)">
+          {/* Sun and rays */}
+          {Array.from({ length: 9 }, (_, k) => {
+            const d = 200 + k * 20
+            return <path key={k} d={`M ${pt(262, 172, 46, d)} L ${pt(262, 172, 66, d)}`} stroke={ORANGE} strokeWidth="6" strokeLinecap="round" />
+          })}
+          <circle cx="262" cy="172" r="38" fill={ORANGE} />
+          {/* City */}
+          {[
+            [112, 120, 34, 82],
+            [146, 78, 36, 124],
+            [182, 100, 30, 102],
+          ].map(([x, y, w, h], k) => (
+            <g key={k}>
+              <rect x={x} y={y} width={w} height={h} fill={k === 1 ? BLUE : NAVY} />
+              {Array.from({ length: Math.floor(h / 16) }, (_, r) => (
+                <rect key={r} x={x + 7} y={y + 8 + r * 16} width={w - 14} height="5" fill="#f5f7fc" opacity=".55" />
+              ))}
+            </g>
+          ))}
+          {/* Graduation cap */}
+          <path d="M 70 232 L 196 190 L 318 232 L 192 272 Z" fill="url(#ad-cap)" />
+          <path d="M 122 250 L 122 286 Q 192 312 262 286 L 262 250 L 192 272 Z" fill={NAVY} />
+          <path d="M 86 238 L 86 292" stroke={NAVY} strokeWidth="5" strokeLinecap="round" />
+          <circle cx="86" cy="292" r="7" fill={NAVY} />
+          <path d="M 80 296 L 92 296 L 96 330 L 76 330 Z" fill={NAVY} />
+          {/* Track rising into an arrow: wide at the bottom, narrowing as it climbs */}
+          <path d={`${track.left} L ${track.right.end} ${track.right.rev} Z`} fill="url(#ad-track)" />
+          {track.sleepers.map(([x1, y1, x2, y2, w], k) => (
+            <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f5f7fc" strokeWidth={w} strokeLinecap="butt" />
+          ))}
+        </g>
+        <path d="M 292 122 L 360 86 L 338 160 Z" fill={GREEN} />
+      </g>
+      <text x="640" y="610" fontFamily={DEVA_BOLD} fontSize="300" fill="url(#ad-word)" style={{ fontWeight: 800 }}>
+        अध्याय
+      </text>
+      <g transform="translate(170 860)">
+        {[NAVY, BLUE, ORANGE, GREEN].map((c, k) => (
+          <rect key={c} x={k * 90} width="70" height="40" rx="20" fill={c} />
+        ))}
+        <text x="1260" y="28" textAnchor="end" fontFamily={MONO} fontSize="20" letterSpacing="3" fill={NAVY} opacity=".7">ADHYAY — EDUCATION BRAND</text>
+      </g>
+    </>
+  )
+}
+
+/** अनंतावेयर (Anantaveyar) — infinity mark. Vector redraw of Hasti’s logo. */
+const Anantaveyar = () => {
+  const BLUE = '#1f4fae'
+  const TEAL = '#1f8c86'
+  const GREEN = '#2f7d5b'
+  const L = { x: 260, y: 360 }
+  const R = { x: 540, y: 360 }
+  const r = 138
+  // Left loop runs clockwise from 58° to EL, then a smooth S (control points on each
+  // circle's tangent) into the right loop, which runs anticlockwise from SR to 238°.
+  const EL = -48
+  const SR = 132
+  const K = 105
+  const rad = (d: number) => (d * Math.PI) / 180
+  const p1 = { x: L.x + r * Math.cos(rad(EL)), y: L.y + r * Math.sin(rad(EL)) }
+  const p2 = { x: R.x + r * Math.cos(rad(SR)), y: R.y + r * Math.sin(rad(SR)) }
+  const c1 = { x: p1.x - K * Math.sin(rad(EL)), y: p1.y + K * Math.cos(rad(EL)) }
+  const c2 = { x: p2.x - K * Math.sin(rad(SR)), y: p2.y + K * Math.cos(rad(SR)) }
+  const f = (n: number) => n.toFixed(1)
+  const loop = [
+    `M ${pt(L.x, L.y, r, 58)}`,
+    `A ${r} ${r} 0 1 1 ${f(p1.x)} ${f(p1.y)}`,
+    `C ${f(c1.x)} ${f(c1.y)}, ${f(c2.x)} ${f(c2.y)}, ${f(p2.x)} ${f(p2.y)}`,
+    `A ${r} ${r} 0 1 0 ${pt(R.x, R.y, r, 238)}`,
+  ].join(' ')
+  return (
+    <>
+      <rect width="800" height="1000" fill="#ffffff" />
+      <path d={loop} stroke={BLUE} strokeWidth="26" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={arc(L.x, L.y, 72, -58, 158)} stroke={TEAL} strokeWidth="24" fill="none" strokeLinecap="round" />
+      <path d={arc(R.x, R.y, 72, 62, 338)} stroke={TEAL} strokeWidth="24" fill="none" strokeLinecap="round" />
+      <text x="400" y="700" textAnchor="middle" fontFamily={DEVA_HAND} fontSize="118" fill={GREEN}>
+        अनंतावेयर
+      </text>
+      <g transform="translate(250 860)">
+        {[BLUE, TEAL, GREEN].map((c, k) => (
+          <rect key={c} x={k * 110} width="80" height="40" rx="20" fill={c} />
+        ))}
+      </g>
+    </>
+  )
+}
+
 const art: Record<string, { draw: () => JSX.Element; w: number; h: number }> = {
   'monsoon-market': { draw: Monsoon, w: 1600, h: 1000 },
   'slow-scroll': { draw: SlowScroll, w: 1600, h: 1000 },
@@ -189,6 +349,8 @@ const art: Record<string, { draw: () => JSX.Element; w: number; h: number }> = {
   ledger: { draw: Ledger, w: 1600, h: 1000 },
   'variable-weather': { draw: Variable, w: 1600, h: 1000 },
   'chai-ghar': { draw: ChaiGhar, w: 800, h: 1000 },
+  adhyay: { draw: Adhyay, w: 1600, h: 1000 },
+  anantaveyar: { draw: Anantaveyar, w: 800, h: 1000 },
   navratri: { draw: Navratri, w: 800, h: 1000 },
 }
 
