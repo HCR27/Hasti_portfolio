@@ -20,9 +20,7 @@ export const profile = {
   statement:
     'I design visual systems that make complicated things feel clear — and I build them with an engineer’s discipline.',
   links: [
-    // From the résumé. GitHub's profile links a different slug
-    // (in/hasti-dhameliya-8468482b6) — confirm which one is current.
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hasti-dhameliya' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hasti-dhameliya-8468482b6' },
     { label: 'GitHub', href: 'https://github.com/hastiii0' },
     { label: 'LeetCode', href: 'https://leetcode.com/u/hastiii_0' },
     // Add when available:

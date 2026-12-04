@@ -47,10 +47,9 @@ Edit these, then set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`
 1. **Real design work.** Add real projects to `src/data/projects.ts` (`kind: 'real'`) and put image exports in `public/work/<slug>/`, then reference them in `images` (use WebP/AVIF, ~2000 px wide).
 2. **Design tools** you actually use (`skills` in `profile.ts`) — Figma/Adobe/Canva are currently unconfirmed.
 3. **Philosophy copy** (`principles`, intro statement) — draft text, rewrite in your own voice.
-4. **LinkedIn URL** — résumé lists `in/hasti-dhameliya`; GitHub links `in/hasti-dhameliya-8468482b6`. Keep the correct one.
-5. **Behance / Dribbble / Instagram** links if you have them.
-6. **Ledger details** — tools, sanitised screenshots, any measured change.
-7. **Contact endpoint** (optional) — see below.
+4. **Behance / Dribbble / Instagram** links if you have them.
+5. **Ledger details** — tools, sanitised screenshots, any measured change.
+6. **Contact endpoint** (optional) — see below.
 
 ## Development
 
