@@ -16,7 +16,6 @@ export const profile = {
   location: 'Ahmedabad, Gujarat, India',
   timezone: 'Asia/Kolkata',
   email: 'hastidhameliya0@gmail.com',
-  availability: 'Open to design roles & internships',
   statement:
     'I design visual systems that make complicated things feel clear — and I build them with an engineer’s discipline.',
   links: [

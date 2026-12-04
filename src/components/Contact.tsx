@@ -10,7 +10,7 @@ export function Contact() {
 
   return (
     <section ref={ref} id="contact" tabIndex={-1} className="section wrap" aria-labelledby="contact-h">
-      <SectionHead id="contact" title="Contact" aside={profile.availability} />
+      <SectionHead id="contact" title="Contact" aside="Get in touch" />
       <h2 id="contact-h" className="contact__big display" data-reveal>
         Let’s make<br /><em>something clear.</em>
       </h2>

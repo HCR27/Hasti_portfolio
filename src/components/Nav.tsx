@@ -138,7 +138,7 @@ export function Nav() {
         </nav>
         <div className="menu__foot mono">
           <a className="link" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <span>{profile.availability}</span>
+          <span>{profile.location}</span>
         </div>
       </div>
     </>

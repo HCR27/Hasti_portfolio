@@ -229,7 +229,6 @@ ul, ol { list-style: none; }
 .hero__meta > :nth-child(2) { grid-column: 7 / span 3; }
 .hero__meta > :nth-child(3) { grid-column: 10 / -1; text-align: right; }
 .hero__statement { font-family: var(--serif); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 30ch; }
-.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2f9e6f; margin-right: 0.5rem; box-shadow: 0 0 0 4px rgb(47 158 111 / 0.18); }
 @media (max-width: 860px) {
   .hero__meta > * { grid-column: 1 / -1 !important; text-align: left !important; }
   .hero__name .row:nth-child(2) { padding-left: 0; }

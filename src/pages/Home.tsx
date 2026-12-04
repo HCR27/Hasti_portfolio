@@ -1,6 +1,7 @@
 import { Contact } from '../components/Contact'
 import { Experience } from '../components/Experience'
 import { Gallery } from '../components/Gallery'
+import { designs } from '../data/gallery'
 import { Hero } from '../components/Hero'
 import { Intro } from '../components/Intro'
 import { Skills } from '../components/Skills'
@@ -12,7 +13,7 @@ export default function Home() {
     <>
       <Hero />
       <Intro />
-      <Gallery />
+      {designs.length > 0 && <Gallery />}
       <Experience />
       <Skills />
       <Contact />

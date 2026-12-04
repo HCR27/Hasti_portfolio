@@ -19,12 +19,12 @@ An editorial, type-led site built with React + TypeScript.
 
 | Section | Content |
 |---|---|
-| Hero | Pointer-reactive variable-font name, statement, availability |
-| §01 Approach | Introduction and four design principles |
-| §02 Designs | Gallery of your work with category filters and a full-size viewer |
-| §03 Experience | Résumé roles, education, certification |
-| §04 Capabilities | Skills and tools |
-| §05 Contact | Email and profile links |
+| Hero | Pointer-reactive variable-font name and statement |
+| Approach | Introduction and four design principles |
+| Designs | Gallery with category filters and a full-size viewer — hidden until designs are added |
+| Experience | Résumé roles, education, certification |
+| Capabilities | Skills and tools |
+| Contact | Email and profile links |
 
 ## Adding your designs
 
@@ -33,7 +33,7 @@ An editorial, type-led site built with React + TypeScript.
    `{ file: 'cafe-logo.webp', title: 'Café logo', category: 'branding', year: '2026', alt: 'Round coffee-cup logo in brown and cream' }`
 3. Categories: `branding`, `social`, `advertising`, `typography`, `ui`. Filter buttons appear automatically once two categories have work.
 
-Until the list has entries, the gallery shows labelled empty frames. Only add work you made.
+Until the list has entries, the Designs section (and its menu link) is hidden. Only add work you made.
 
 ## Before sharing
 

@@ -118,7 +118,6 @@ export function Hero() {
           <span className="muted">{profile.location}</span>
         </p>
         <div className="mono">
-          <p><span className="status-dot" aria-hidden="true" />{profile.availability}</p>
           <a
             href="#approach"
             className="link"
