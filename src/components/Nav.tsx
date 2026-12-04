@@ -11,6 +11,24 @@ export function Nav() {
   const toggleRef = useRef<HTMLButtonElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+
+  // Hide the bar while reading downwards; bring it back on any upward scroll.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 8)
+      if (y <= 200) setHidden(false)
+      else if (y > last + 4) setHidden(true)
+      else if (y < last - 4) setHidden(false)
+      else return // ignore tiny movements; keep `last` as the reference point
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Open / close animation
   useEffect(() => {
@@ -73,7 +91,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="nav">
+      <header className={`nav${scrolled ? ' nav--scrolled' : ''}${hidden ? ' nav--hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
         <Link to="/" className="nav__brand" aria-label={`${profile.name} — home`}>
           Hasti <i>Dhameliya</i>
         </Link>

@@ -81,8 +81,9 @@ ul, ol { list-style: none; }
   font-family: var(--serif);
   font-weight: 340;
   font-variation-settings: 'opsz' 144, 'SOFT' 0;
-  letter-spacing: -0.035em;
-  line-height: 0.92;
+  letter-spacing: -0.025em;
+  word-spacing: 0.12em;
+  line-height: 0.94;
 }
 .display em { font-style: italic; font-weight: 300; color: var(--accent-ink); }
 .lede {
@@ -162,7 +163,7 @@ ul, ol { list-style: none; }
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between;
   padding-inline: var(--pad);
-  mix-blend-mode: difference; color: #f2efe8;
+  color: var(--ink);
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
@@ -341,29 +342,16 @@ ul, ol { list-style: none; }
 /* ——— Contact ——— */
 .contact__big { font-size: clamp(3.4rem, 1rem + 11vw, 13rem); }
 .contact__mail { display: inline-block; font-family: var(--serif); font-size: clamp(1.25rem, 0.8rem + 2.2vw, 2.6rem); letter-spacing: -0.02em; margin-top: 2rem; overflow-wrap: anywhere; }
-.contact__grid { margin-top: clamp(3rem, 8vw, 7rem); row-gap: 3rem; }
-.contact__links { grid-column: 1 / span 4; }
-.contact__links li { border-top: 1px solid var(--line); }
-.contact__links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; min-height: 44px; }
-.contact__links a:hover, .contact__links a:focus-visible { color: var(--accent-ink); }
-.form { grid-column: 6 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gut); }
-.field { display: grid; gap: 0.5rem; }
-.field--full { grid-column: 1 / -1; }
-.field input, .field textarea {
-  font: inherit; color: inherit; background: transparent;
-  border: 0; border-bottom: 1px solid var(--ink); border-radius: 0;
-  padding: 0.75rem 0; font-size: 1.1rem; width: 100%;
+.contact__links { margin-top: clamp(3rem, 8vw, 7rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gut); }
+.contact__links li { border-top: 1px solid var(--ink); }
+.contact__links a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 0; min-height: 44px;
+  font-family: var(--serif); font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); letter-spacing: -0.02em; word-spacing: 0.1em;
+  transition: color 0.3s;
 }
-.field textarea { resize: vertical; min-height: 8rem; }
-.field input:focus-visible, .field textarea:focus-visible { outline: none; border-bottom: 2px solid var(--accent-ink); }
-.field [aria-invalid='true'] { border-bottom-color: var(--accent-ink); }
-.field__err { color: var(--accent-ink); font-size: 0.85rem; min-height: 1.2em; }
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
-@media (max-width: 1000px) {
-  .contact__links, .form { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+.contact__links a:hover, .contact__links a:focus-visible { color: var(--accent-ink); font-style: italic; }
+@media (max-width: 860px) { .contact__links { grid-template-columns: 1fr; } }
 
 .footer { padding-block: 2rem; border-top: 1px solid var(--line); }
 .footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
@@ -418,4 +406,13 @@ textarea.playground__stage {
 }
 textarea.playground__stage:focus-visible { outline: 1px dashed var(--accent); outline-offset: 6px; }
 .playground__code { margin-top: 1rem; overflow-wrap: anywhere; }
-.form__status { flex-basis: 100%; display: block; min-height: 1.2em; }
+
+/* Breathing room between words in the display serif and running text */
+body { word-spacing: 0.04em; }
+.lede, .hero__statement, .index-row__title, .menu__list a, .principle h3, .xp-row__role h3, .edu h3, .steps h3, .feature__title { word-spacing: 0.1em; }
+.index-row__title { letter-spacing: -0.025em; }
+
+/* Nav: solid bar that hides while scrolling down and returns on scroll up */
+.nav { background: var(--paper); border-bottom: 1px solid transparent; transition: transform 0.5s var(--ease), border-color 0.3s; }
+.nav--scrolled { border-bottom-color: var(--line); }
+.nav--hidden { transform: translateY(-100%); }
