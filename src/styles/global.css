@@ -12,8 +12,8 @@
   --ink-2: #3b3936;
   --muted: #6b6760; /* 5.0:1 on paper */
   --line: rgb(18 17 16 / 0.14);
-  --accent: #ff4a1c; /* decorative; text uses --accent-ink */
-  --accent-ink: #c42e08; /* 5.2:1 on paper */
+  --accent: #c08a5b; /* bronze — decorative and on dark; text on paper uses --accent-ink */
+  --accent-ink: #8a4b2a; /* deep clay — 5.9:1 on paper */
   --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
