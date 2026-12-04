@@ -124,7 +124,7 @@ export const principles = [
   },
   {
     k: 'Meaning in every mark',
-    v: 'Every shape should carry an idea. In Adhyay — “chapter” — a path rises into an arrow under a graduation cap: a new chapter, drawn as one picture.',
+    v: 'Every shape should carry an idea. When a symbol tells the brand’s story on its own, people remember it without having to read a word.',
   },
   {
     k: 'Built, not just drawn',
@@ -132,6 +132,6 @@ export const principles = [
   },
   {
     k: 'Rooted in Indian scripts',
-    v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language — like the Adhyay wordmark.',
+    v: 'I enjoy designing names in Devanagari and Gujarati, so a brand feels at home in its own language.',
   },
 ]

@@ -31,16 +31,6 @@ export interface Design {
   alt: string
 }
 
-export const designs: Design[] = [
-  { art: 'adhyay', title: 'Adhyay — logo', category: 'branding', alt: 'Logo for “अध्याय” (Adhyay): a circular emblem with a graduation cap, city buildings, a rising sun and a path turning into an upward arrow, beside the Devanagari wordmark in a blue-to-green gradient' },
-  { art: 'monsoon-market', title: 'Monsoon Market — identity', category: 'branding', year: '2026', alt: 'Green brand board with the rounded wordmark “monsoon market”, a mango-yellow sun and four seasonal colour pills' },
-  { art: 'chai-ghar', title: 'Chai Ghar — logo', category: 'branding', year: '2026', alt: 'Terracotta poster with a cream circular chai-cup logo and the wordmark “chai ghar”' },
-  { art: 'slow-scroll', title: 'Slow Scroll — Instagram set', category: 'social', year: '2026', alt: 'Three phone screens showing minimal posts: “Put it down.”, an orange post with a white circle, and a grid of squares' },
-  { art: 'hold-the-line', title: 'Hold the Line — Uttarayan campaign', category: 'advertising', year: '2026', alt: 'Blue sky poster with diagonal kite strings, red and yellow kites, the headline “Hold the line.” and Gujarati text Uttarayan' },
-  { art: 'navratri', title: 'Navratri — event poster', category: 'advertising', year: '2026', alt: 'Indigo poster with concentric dashed circles in red, yellow and pink and the headline “Navratri, nine nights.”' },
-  { art: 'two-scripts', title: 'Two Scripts — type specimen', category: 'typography', year: '2026', alt: 'Type specimen pairing the Gujarati letter “અ” with Latin “Aa” on a shared baseline grid' },
-  { art: 'variable-weather', title: 'Variable — weight study', category: 'typography', year: '2026', alt: 'Five lowercase “a” letters on black, growing from thin to heavy weight, the last in orange' },
-  { art: 'ledger', title: 'Payments dashboard — UI', category: 'ui', year: '2026', alt: 'Clean web dashboard table titled “Payments — daily ledger” with green matched and orange check status tags' },
-]
+export const designs: Design[] = []
 
 export const imageUrl = (file: string) => `${import.meta.env.BASE_URL}gallery/${file}`
