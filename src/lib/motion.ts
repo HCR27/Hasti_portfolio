@@ -30,7 +30,7 @@ export function useSmoothScroll() {
   const reduced = useReducedMotion()
   useEffect(() => {
     if (reduced) return
-    lenis = new Lenis({ lerp: 0.11, smoothWheel: true })
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 })
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => lenis?.raf(time * 1000)
     gsap.ticker.add(tick)
@@ -61,7 +61,29 @@ export function useReveal(root: React.RefObject<HTMLElement | null>, deps: unkno
     const el = root.current
     if (!el || prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((node) => {
+      // Large headings rise out of a mask; dark sections open from a rounded inset.
+      gsap.utils.toArray<HTMLElement>('.display[data-reveal]').forEach((node) => {
+        gsap.from(node, {
+          yPercent: 40,
+          clipPath: 'inset(0% 0% 100% 0%)',
+          duration: 1.4,
+          ease: 'expo.out',
+          clearProps: 'clipPath',
+          scrollTrigger: { trigger: node, start: 'top 90%', once: true },
+        })
+      })
+      if (el.classList.contains('section--ink')) {
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(4% 3% 0% 3% round 2.5rem)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 0rem)',
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.6 },
+          },
+        )
+      }
+      gsap.utils.toArray<HTMLElement>('[data-reveal]:not(.display)').forEach((node) => {
         gsap.from(node, {
           y: node.dataset.reveal === 'line' ? '105%' : 40,
           opacity: node.dataset.reveal === 'line' ? 1 : 0,

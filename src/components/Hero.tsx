@@ -2,6 +2,7 @@ import { ArrowDown } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
 import { gsap, prefersReducedMotion, scrollToTarget } from '../lib/motion'
+import { HeroMark } from './HeroMark'
 
 const split = (word: string) =>
   [...word].map((c, i) => (
@@ -26,9 +27,9 @@ export function Hero() {
     const ctx = gsap.context(() => {
       if (reduced) return
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-      tl.from(chars, { yPercent: 110, duration: 1.4, stagger: 0.035, delay: 0.15 })
-        .from('.hero__dot', { scale: 0, duration: 1.2 }, 0.6)
-        .from('.hero__meta > *', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.8)
+      tl.from(chars, { yPercent: 110, duration: 1.4, stagger: 0.035, delay: 1.45 })
+        .from('.hero__dot', { scale: 0, rotation: -90, duration: 1.6 }, 1.8)
+        .from('.hero__meta > *', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 2)
       gsap.to('.hero__dot', {
         yPercent: 220,
         ease: 'none',
@@ -57,7 +58,7 @@ export function Hero() {
       })
     }
     measure()
-    const settle = window.setTimeout(measure, 2200) // after the entrance animation
+    const settle = window.setTimeout(measure, 3600) // after the entrance animation
     window.addEventListener('resize', measure)
     const onMove = (e: PointerEvent) => {
       px = e.clientX
@@ -109,7 +110,7 @@ export function Hero() {
         <span className="row" aria-hidden="true">{split('Hasti')}</span>
         <span className="row" aria-hidden="true">{split('Dhameliya')}</span>
       </h1>
-      <span className="hero__dot" aria-hidden="true" />
+      <HeroMark />
       <div className="hero__meta grid">
         <p className="hero__statement">{profile.statement}</p>
         <p className="mono">

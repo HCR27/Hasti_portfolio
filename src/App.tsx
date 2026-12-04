@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, MemoryRouter, Route, Routes, useLocation } from 'react-router'
+import { Curtain } from './components/Curtain'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
+import { ScrollProgress } from './components/ScrollProgress'
 import { gsap, prefersReducedMotion, scrollToTarget, ScrollTrigger, useSmoothScroll } from './lib/motion'
 import Home from './pages/Home'
 
@@ -36,6 +38,8 @@ function Shell() {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
+      <Curtain />
+      <ScrollProgress />
       <Nav />
       <main id="main" ref={main} tabIndex={-1}>
         <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
