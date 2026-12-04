@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { gsap, prefersReducedMotion, scrollToTarget, ScrollTrigger, useSmoothScroll } from './lib/motion'
@@ -53,6 +53,14 @@ function Shell() {
 }
 
 export default function App() {
+  // VITE_ROUTER=memory is for embedded previews (sandboxed frames without real URLs).
+  if (import.meta.env.VITE_ROUTER === 'memory') {
+    return (
+      <MemoryRouter>
+        <Shell />
+      </MemoryRouter>
+    )
+  }
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
   return (
     <BrowserRouter basename={basename}>
