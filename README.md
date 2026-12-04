@@ -21,7 +21,7 @@ An editorial, type-led site built with React + TypeScript.
 |---|---|
 | Hero | Pointer-reactive variable-font name and statement |
 | Approach | Introduction and four design principles |
-| Designs | Gallery with category filters and a full-size viewer — hidden until designs are added |
+| §02 Designs | Gallery of 8 designs with category filters and a full-size viewer |
 | Experience | Résumé roles, education, certification |
 | Capabilities | Skills and tools |
 | Contact | Email and profile links |
@@ -33,13 +33,12 @@ An editorial, type-led site built with React + TypeScript.
    `{ file: 'cafe-logo.webp', title: 'Café logo', category: 'branding', year: '2026', alt: 'Round coffee-cup logo in brown and cream' }`
 3. Categories: `branding`, `social`, `advertising`, `typography`, `ui`. Filter buttons appear automatically once two categories have work.
 
-Until the list has entries, the Designs section (and its menu link) is hidden. Only add work you made.
+Designs can also be SVG artwork drawn in `src/visuals/Artwork.tsx` (use `art: '<id>'` instead of `file`). If the list is empty, the Designs section and its menu link are hidden.
 
 ## Before sharing
 
-1. Add your designs (above).
-2. Rewrite the philosophy copy (`principles` and the intro statement) in your own voice.
-3. Set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`.
+1. Rewrite the philosophy copy (`principles` and the intro statement) in your own voice.
+2. Set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`.
 
 ## Development
 

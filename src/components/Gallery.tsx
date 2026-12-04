@@ -1,16 +1,17 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { SHOW_PLACEHOLDER_MARKERS } from '../data/profile'
-import { categories, designs, imageUrl, type Category } from '../data/gallery'
+import { categories, designs, imageUrl, type Category, type Design } from '../data/gallery'
 import { useReveal } from '../lib/motion'
-import { Marker } from './Marker'
+import { Artwork, artRatio } from '../visuals/Artwork'
 import { SectionHead } from './SectionHead'
 
 type Filter = Category | 'all'
 const labelOf = (c: Category) => categories.find((x) => x.id === c)?.label ?? c
 
-/** Shape variety for empty frames so the grid reads as a layout, not a list. */
-const placeholderRatios = ['4 / 5', '1 / 1', '3 / 4', '16 / 10', '4 / 5', '1 / 1']
+function Media({ d, eager }: { d: Design; eager?: boolean }) {
+  if (d.file) return <img src={imageUrl(d.file)} alt={d.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  return <Artwork id={d.art ?? ''} title={d.alt} />
+}
 
 export function Gallery() {
   const ref = useRef<HTMLElement>(null)
@@ -80,35 +81,25 @@ export function Gallery() {
         </fieldset>
       )}
 
-      {designs.length ? (
-        <ul className="gallery">
-          {shown.map((d, i) => (
-            <li key={d.file} data-reveal>
-              <button type="button" className="tile" onClick={() => setOpen(i)} aria-label={`View ${d.title} larger`}>
-                <img src={imageUrl(d.file)} alt={d.alt} loading="lazy" decoding="async" />
-              </button>
-              <p className="tile__cap mono">
-                <span>{d.title}</span>
-                <span className="muted">{labelOf(d.category)}{d.year ? ` · ${d.year}` : ''}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className="gallery">
-          {placeholderRatios.map((r, i) => {
-            const c = categories[i % categories.length]
-            return (
-              <li key={i} data-reveal>
-                <div className="tile tile--empty" style={{ aspectRatio: r }}>
-                  <span className="mono">{c.label}</span>
-                  {SHOW_PLACEHOLDER_MARKERS && <Marker>Add your design</Marker>}
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+      <ul className="gallery">
+        {shown.map((d, i) => (
+          <li key={d.file ?? d.art} data-reveal>
+            <button
+              type="button"
+              className="tile"
+              onClick={() => setOpen(i)}
+              aria-haspopup="dialog"
+              style={d.art ? { aspectRatio: artRatio(d.art) } : undefined}
+            >
+              <Media d={d} />
+            </button>
+            <p className="tile__cap mono">
+              <span>{d.title}</span>
+              <span className="muted">{labelOf(d.category)}{d.year ? ` · ${d.year}` : ''}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
 
       <dialog
         ref={dialog}
@@ -118,7 +109,7 @@ export function Gallery() {
       >
         {current && (
           <figure>
-            <img src={imageUrl(current.file)} alt={current.alt} />
+            <div className="lightbox__media"><Media d={current} eager /></div>
             <figcaption className="mono">
               {current.title} <span className="muted">— {labelOf(current.category)}{current.year ? ` · ${current.year}` : ''}</span>
             </figcaption>
