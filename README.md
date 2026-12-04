@@ -1,54 +1,45 @@
 # Hasti Dhameliya — Portfolio
 
 Personal portfolio of **Hasti Dhameliya**, visual & UI designer (Ahmedabad, India).
-An editorial, type-led site built with React + TypeScript, presenting work as strategic case studies rather than a gallery.
+An editorial, type-led site built with React + TypeScript.
 
-> **Before sharing with recruiters:** read [Content still needed](#content-still-needed). Unverified content is flagged on the site with dashed “To confirm” markers.
+> **Before sharing with recruiters:** see [Before sharing](#before-sharing). Unfinished content is flagged on the site with dashed markers.
 
 ## Creative direction
 
 | | |
 |---|---|
-| **Idea** | *Form that responds.* The identity is a variable serif (Fraunces) whose weight and softness react to the visitor — the same principle behind the case studies: systems that flex without breaking. |
+| **Idea** | *Form that responds.* The identity is a variable serif (Fraunces) whose weight and softness react to the visitor. |
 | **Palette** | Paper `#f2efe8`, ink `#121110`, one signal colour — vermilion `#ff4a1c` (decorative) / `#c42e08` (text, AA). |
-| **Type** | Fraunces Variable (display), Inter Tight (text), JetBrains Mono (metadata), Noto Serif Gujarati (bilingual work). All self-hosted, OFL-licensed. |
+| **Type** | Fraunces Variable (display), Inter Tight (text), JetBrains Mono (metadata), Noto Serif Gujarati. All self-hosted, OFL-licensed. |
 | **Grid** | 12 columns, numbered sections (§01–§10), editorial index rows, asymmetric feature chapters alternating light and ink. |
 | **Motion** | GSAP + ScrollTrigger reveals, masked line reveals, clip-path image reveals, scrubbed parallax, Lenis smooth scrolling. All disabled under `prefers-reduced-motion`. |
 
 ## Site structure
 
-| Route / section | Content |
+| Section | Content |
 |---|---|
-| `/` Hero | Pointer-reactive variable-font name, statement, availability |
+| Hero | Pointer-reactive variable-font name, statement, availability |
 | §01 Approach | Introduction and four design principles |
-| §02 Selected work | Editorial index with cursor-following previews (inline thumbnails on touch) |
-| §03 Brand identity | Monsoon Market *(concept)* |
-| §04 Social campaigns | Slow Scroll *(concept)* |
-| §05 Advertising | Hold the Line *(concept)* |
-| §06 Typography & editorial | Two Scripts, One Voice *(concept)* |
-| §07 Motion & experiments | Variable Weather + live type playground |
-| §08 Experience | Résumé roles, education, certification |
-| §09 Capabilities | Skills and tools |
-| §10 Contact | Email and profile links |
-| `/work/:slug` | Full case study: overview, challenge, audience, strategy, research, process, execution, tools, deliverables, outcomes |
+| §02 Designs | Gallery of your work with category filters and a full-size viewer |
+| §03 Experience | Résumé roles, education, certification |
+| §04 Capabilities | Skills and tools |
+| §05 Contact | Email and profile links |
 
-## Honesty policy
+## Adding your designs
 
-- Personal facts come only from the résumé and public GitHub profile (`src/data/profile.ts`).
-- **Concept projects are labelled** in the index, on each section and with a notice on each case study. Clients are explicitly fictional. Their research sections describe an *approach*; no results are claimed.
-- **Ledger** is real work (Care Physiotherapy) and states only what the résumé says.
-- `outcomes` stays empty unless a result has been measured.
-- Project artwork is original SVG generated in code (`src/visuals/ProjectArt.tsx`) — no stock images.
+1. Export each design (WebP or JPG, about 1600–2000 px on the long side) into `public/gallery/`.
+2. List it in `src/data/gallery.ts`, e.g.
+   `{ file: 'cafe-logo.webp', title: 'Café logo', category: 'branding', year: '2026', alt: 'Round coffee-cup logo in brown and cream' }`
+3. Categories: `branding`, `social`, `advertising`, `typography`, `ui`. Filter buttons appear automatically once two categories have work.
 
-## Content still needed
+Until the list has entries, the gallery shows labelled empty frames. Only add work you made.
 
-Edit these, then set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`:
+## Before sharing
 
-1. **Real design work.** Add real projects to `src/data/projects.ts` (`kind: 'real'`) and put image exports in `public/work/<slug>/`, then reference them in `images` (use WebP/AVIF, ~2000 px wide).
-2. ~~Design tools~~ — confirmed (Dec 2026).
-3. **Philosophy copy** (`principles`, intro statement) — draft text, rewrite in your own voice.
-4. **Behance / Dribbble / Instagram** links if you have them.
-5. **Ledger details** — tools, sanitised screenshots, any measured change.
+1. Add your designs (above).
+2. Rewrite the philosophy copy (`principles` and the intro statement) in your own voice.
+3. Set `SHOW_PLACEHOLDER_MARKERS = false` in `src/data/profile.ts`.
 
 ## Development
 
@@ -61,7 +52,7 @@ npm run build      # outputs dist/ (+ 404.html SPA fallback)
 npm run preview
 ```
 
-Node 22+. Edit content in `src/data/*.ts`; components live in `src/components`, pages in `src/pages`.
+Node 22+. Edit content in `src/data/*.ts` (`profile.ts`, `gallery.ts`); components live in `src/components`, pages in `src/pages`.
 
 ## Deployment (GitHub Pages)
 
@@ -84,13 +75,13 @@ The build sets `BASE_PATH=/<repo>/`. For Netlify, Cloudflare Pages or Vercel, bu
 
 ## Accessibility
 
-Semantic landmarks and headings, skip link, visible focus styles, focus-trapped menu with Escape, focus management on route change, AA colour contrast, 44 px touch targets, keyboard-operable type playground, full `prefers-reduced-motion` support (no smooth scroll, no reveals, no pointer effects).
+Semantic landmarks and headings, skip link, visible focus styles, focus-trapped menu and image viewer with Escape, focus management on route change, AA colour contrast, 44 px touch targets, keyboard-operable type playground, full `prefers-reduced-motion` support (no smooth scroll, no reveals, no pointer effects).
 
 ## Test results (Dec 2026)
 
 - `lint`, `typecheck`, `build`: pass.
-- axe-core (WCAG 2.1 AA + best practice): 0 violations on home, case studies and 404 at 1440 px and 390 px, and with reduced motion.
-- Playwright interaction tests: skip link, menu open/trap/Escape/focus-return, section navigation, case-study routing, next-project, back button, deep links under `/Hasti_portfolio/`, zero console errors.
+- axe-core (WCAG 2.1 AA + best practice): 0 violations on home and 404 at 1440 px and 390 px, and with reduced motion.
+- Playwright interaction tests: skip link, menu open/trap/Escape/focus-return, section navigation, deep links under `/Hasti_portfolio/`, gallery filters and full-size viewer (arrow keys, Escape), zero console errors.
 - Lighthouse (local preview): Desktop performance 99. Mobile (simulated 4× CPU) performance 85–89, LCP ≈ 1 s, CLS 0. Accessibility, Best Practices, SEO 100.
 
 ## Licences

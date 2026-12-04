@@ -8,7 +8,7 @@ export function Footer() {
       <div className="wrap mono muted">
         <span>© {YEAR} {profile.name}</span>
         <span>Built with React, TypeScript &amp; GSAP</span>
-        <span>Concept projects are labelled as such</span>
+        <span>{profile.location}</span>
       </div>
     </footer>
   )

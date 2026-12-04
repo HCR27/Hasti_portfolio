@@ -7,10 +7,6 @@
     {
       "files": ["src/components/Nav.tsx"],
       "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
-    },
-    {
-      "files": ["src/pages/CaseStudy.tsx"],
-      "rules": { "react/exhaustive-effect-dependencies": "off" }
     }
   ]
 }

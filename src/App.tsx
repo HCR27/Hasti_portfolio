@@ -5,7 +5,6 @@ import { Nav } from './components/Nav'
 import { gsap, prefersReducedMotion, scrollToTarget, ScrollTrigger, useSmoothScroll } from './lib/motion'
 import Home from './pages/Home'
 
-const CaseStudy = lazy(() => import('./pages/CaseStudy'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function Shell() {
@@ -42,7 +41,6 @@ function Shell() {
         <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/work/:slug" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
